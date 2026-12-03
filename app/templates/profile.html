@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Profil</h2>
+<p>{{ me['name'] }} ({{ me['email'] }}) &middot; Kredi: {{ me['credits'] }}</p>
+
+<h3>Avatar'i URL'den cek</h3>
+<form method="post" action="/profile">
+  <input name="avatar_url" size="50" placeholder="https://...">
+  <button>Getir</button>
+</form>
+{% if avatar is not none %}
+<h4>Cekilen icerik</h4>
+<pre>{{ avatar|safe }}</pre>
+{% endif %}
+
+<h3>Kupon kullan</h3>
+<form method="post" action="/coupon/redeem">
+  <input name="code" placeholder="Kupon kodu">
+  <button>Uygula</button>
+</form>
+{% endblock %}

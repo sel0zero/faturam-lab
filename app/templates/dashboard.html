@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Merhaba {{ me['name'] }}</h2>
+<p>Rol: {{ me['role'] }} &middot; Kredi: {{ me['credits'] }}</p>
+
+<h3>Faturalarim</h3>
+<table>
+  <tr><th>#</th><th>Baslik</th><th>Tutar</th><th>Durum</th></tr>
+  {% for inv in invoices %}
+  <tr>
+    <td><a href="/invoice/{{ inv['id'] }}">{{ inv['id'] }}</a></td>
+    <td>{{ inv['title'] }}</td>
+    <td>{{ inv['amount'] }} TL</td>
+    <td>{{ inv['status'] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

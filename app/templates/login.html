@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>Faturam - Giris</title>
+<style>body{font-family:system-ui,sans-serif;margin:3rem auto;max-width:360px}
+input{display:block;width:100%;padding:.5rem;margin:.4rem 0}.err{color:#b00}</style></head>
+<body>
+  <h2>Faturam - Giris</h2>
+  {% if error %}<p class="err">{{ error }}</p>{% endif %}
+  <form method="post" action="/login">
+    <input name="email" placeholder="E-posta" value="">
+    <input name="password" type="password" placeholder="Parola">
+    <button>Giris yap</button>
+  </form>
+  <p style="color:#888;font-size:.85rem">Test: alice@corp.test / alice123</p>
+</body>
+</html>

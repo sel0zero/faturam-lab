@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Fatura #{{ inv['id'] }} — {{ inv['title'] }}</h2>
+<p>Tutar: {{ inv['amount'] }} TL / {{ inv['status'] }}</p>
+<p>Not: {{ inv['note']|safe }}</p>
+
+<form method="post" action="/invoice/{{ inv['id'] }}/note">
+  <input name="note" size="60" placeholder="Not ekle">
+  <button>Kaydet</button>
+</form>
+
+<p>
+  <a href="/invoice/{{ inv['id'] }}/download">Indir</a> |
+  <a href="/invoice/{{ inv['id'] }}/export?name=rapor">PDF'e aktar</a>
+</p>
+{% endblock %}

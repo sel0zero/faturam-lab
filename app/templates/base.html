@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Faturam</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 760px; }
+    nav a { margin-right: 1rem; }
+    .err { color: #b00; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; }
+    pre { background: #f4f4f4; padding: .6rem; overflow:auto; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/dashboard">Panel</a>
+    <a href="/profile">Profil</a>
+    <a href="/logout">Cikis</a>
+  </nav>
+  <hr>
+  {% block body %}{% endblock %}
+</body>
+</html>
